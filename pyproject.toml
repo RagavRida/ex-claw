@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "exclaw"
+version = "0.1.0"
+description = "Open source CLI AI agent for software engineering workflows"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [{name = "exclaw contributors"}]
+keywords = ["ai", "agent", "cli", "software-engineering", "claude"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development",
+]
+dependencies = [
+    "anthropic>=0.25.0",
+    "click>=8.0",
+    "rich>=13.0",
+    "pyyaml>=6.0",
+    "pygithub>=2.0",
+    "gitpython>=3.1",
+    "fastapi>=0.100",
+    "uvicorn>=0.23",
+    "apscheduler>=3.10",
+    "radon>=6.0",
+    "vulture>=2.0",
+    "httpx>=0.24",
+    "python-dotenv>=1.0",
+    "sqlalchemy>=2.0",
+    "boto3>=1.34",
+    "datadog-api-client>=2.0",
+    "atlassian-python-api>=3.41",
+    "slack-sdk>=3.27",
+    "safety>=3.0",
+    "beautifulsoup4>=4.12",
+    "lxml>=5.0",
+    "python-telegram-bot>=21.0",
+]
+
+[project.scripts]
+exclaw = "cli.main:cli"
+
+[tool.setuptools]
+py-modules = ["exclaw_core", "llm_providers", "auto_router", "telegram_bot", "skill_generator"]
+
+[tool.setuptools.packages.find]
+include = ["tools*", "jobs*", "config*", "cli*", "daemon*", "personas*"]

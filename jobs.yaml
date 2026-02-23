@@ -1,0 +1,61 @@
+# exclaw job configuration
+# Enable/disable jobs, set schedules, auto-approve policies, and notifications.
+
+jobs:
+  pr_review:
+    enabled: true
+    trigger: webhook
+    auto_approve: read_write
+    persona: backend
+
+  secret_scan:
+    enabled: true
+    schedule: "0 */6 * * *"      # every 6 hours
+    auto_approve: read_only
+    notify: slack
+
+  dep_scan:
+    enabled: true
+    schedule: "0 8 * * 1"        # every Monday 8am
+    auto_approve: read_write
+    require_approval:
+      - github_create_pr
+
+  daily_summary:
+    enabled: true
+    schedule: "0 9 * * *"        # daily 9am
+    auto_approve: read_only
+    notify: slack
+
+  post_deploy:
+    enabled: true
+    trigger: webhook
+    auto_approve: read_only
+    notify:
+      - slack
+      - pagerduty
+
+  flaky_tests:
+    enabled: false
+    schedule: "0 8 * * 1"
+    auto_approve: read_only
+
+  bug_bisect:
+    enabled: true
+    trigger: manual
+    auto_approve: read_only
+
+  test_failure:
+    enabled: true
+    trigger: manual
+    auto_approve: read_only
+
+  onboarding:
+    enabled: true
+    trigger: manual
+    auto_approve: read_only
+
+  generate_tests:
+    enabled: true
+    trigger: manual
+    auto_approve: read_write

@@ -1,0 +1,63 @@
+# ~/.exclaw/config.yaml — EX Claw configuration
+# Copy to ~/.exclaw/config.yaml and fill in your keys.
+# All keys can also be set via environment variables (see mapping below).
+
+anthropic_api_key: ""           # or ANTHROPIC_API_KEY env var (only needed for Anthropic provider)
+
+# LLM Provider — which model to use
+# provider: ollama (default), anthropic, openai, or any OpenAI-compatible
+llm:
+  provider: "ollama"             # ollama | anthropic | openai
+  model: "gemma2:2b"             # model name (ollama: gemma2:2b, qwen2.5, etc.)
+  base_url: "http://localhost:11434/v1"  # Ollama default. Change for other providers.
+  api_key: "ollama"              # not needed for Ollama, required for OpenAI
+
+defaults:
+  persona: backend
+  environment: dev
+  auto_approve: none            # none | read_only | read_write | full
+
+security:
+  allowed_paths: []             # file/shell tools restricted to these paths (empty = cwd only)
+  github_webhook_secret: ""     # for webhook signature verification
+  daemon_api_key: ""            # for POST /webhook/generic authorization
+
+tools:
+  github:
+    token: ""                   # or GITHUB_TOKEN env var
+
+  datadog:
+    api_key: ""                 # or DATADOG_API_KEY
+    app_key: ""                 # or DATADOG_APP_KEY
+    site: "datadoghq.com"       # or datadoghq.eu, us5.datadoghq.com, etc.
+
+  aws:
+    profile: "default"          # uses ~/.aws/credentials
+    region: "us-east-1"         # or AWS_DEFAULT_REGION
+    access_key_id: ""           # or AWS_ACCESS_KEY_ID (optional if profile is set)
+    secret_access_key: ""       # or AWS_SECRET_ACCESS_KEY
+
+  database:
+    connections:
+      default: ""               # or DATABASE_URL — e.g. postgresql://user:pass@host/db
+      readonly: ""              # optional read-only connection
+
+  jira:
+    url: ""                     # or JIRA_URL — e.g. https://company.atlassian.net
+    email: ""                   # or JIRA_EMAIL
+    token: ""                   # or JIRA_TOKEN
+
+  slack:
+    bot_token: ""               # or SLACK_BOT_TOKEN (for full API access)
+    webhook_url: ""             # or SLACK_WEBHOOK_URL (for posting only)
+
+  pagerduty:
+    api_key: ""                 # or PAGERDUTY_API_KEY
+
+history:
+  enabled: true
+  max_entries: 500
+
+# Telegram Bot — run `exclaw telegram` to start
+telegram:
+  bot_token: ""                 # or TELEGRAM_BOT_TOKEN env var — get from @BotFather

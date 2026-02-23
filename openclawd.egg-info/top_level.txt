@@ -1,0 +1,9 @@
+auto_router
+clawd
+cli
+config
+daemon
+jobs
+llm_providers
+personas
+tools
