@@ -1,2 +1,0 @@
-[console_scripts]
-clawd = cli.main:cli

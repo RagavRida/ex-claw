@@ -1,21 +1,21 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# exclaw installer
-# Usage: curl -sSL https://raw.githubusercontent.com/exclaw/exclaw/main/install.sh | bash
+# EX Claw — one-command installer
+# Usage: git clone https://github.com/RagavRida/ex-claw.git && cd ex-claw && bash install.sh
 
-CLAWD_DIR="$HOME/.exclaw"
-CONFIG_FILE="$CLAWD_DIR/config.yaml"
-HISTORY_DIR="$CLAWD_DIR/history"
-
-echo "═══════════════════════════════════════════════"
-echo "  exclaw installer"
-echo "═══════════════════════════════════════════════"
+echo ""
+echo "  ███████╗██╗  ██╗     ██████╗██╗      █████╗ ██╗    ██╗"
+echo "  ██╔════╝╚██╗██╔╝    ██╔════╝██║     ██╔══██╗██║    ██║"
+echo "  █████╗   ╚███╔╝     ██║     ██║     ███████║██║ █╗ ██║"
+echo "  ██╔══╝   ██╔██╗     ██║     ██║     ██╔══██║██║███╗██║"
+echo "  ███████╗██╔╝ ██╗    ╚██████╗███████╗██║  ██║╚███╔███╔╝"
+echo "  ╚══════╝╚═╝  ╚═╝     ╚═════╝╚══════╝╚═╝  ╚═╝ ╚══╝╚══╝"
 echo ""
 
-# Check Python version
+# ── Check Python ──
 if ! command -v python3 &> /dev/null; then
-    echo "❌ Python 3.10+ is required but not found."
+    echo "❌ Python 3.10+ is required. Install it from https://python.org"
     exit 1
 fi
 
@@ -27,63 +27,40 @@ if [ "$PYTHON_MAJOR" -lt 3 ] || { [ "$PYTHON_MAJOR" -eq 3 ] && [ "$PYTHON_MINOR"
     echo "❌ Python 3.10+ is required. Found: $PYTHON_VERSION"
     exit 1
 fi
+echo "  ✓ Python $PYTHON_VERSION"
 
-echo "✓ Python $PYTHON_VERSION detected"
+# ── Create config directory ──
+EXCLAW_DIR="$HOME/.exclaw"
+mkdir -p "$EXCLAW_DIR"
+mkdir -p "$EXCLAW_DIR/history"
+mkdir -p "$EXCLAW_DIR/skills"
+echo "  ✓ Config directory: $EXCLAW_DIR"
 
-# Create config directory
-mkdir -p "$CLAWD_DIR"
-mkdir -p "$HISTORY_DIR"
+# ── Install the package ──
+echo ""
+echo "  Installing EX Claw..."
+pip install -e "$(dirname "${BASH_SOURCE[0]}" 2>/dev/null || echo ".")" --quiet 2>/dev/null || \
+pip install -e "$(dirname "${BASH_SOURCE[0]}" 2>/dev/null || echo ".")"
+echo "  ✓ EX Claw installed"
 
-# Copy example config if no config exists
-if [ ! -f "$CONFIG_FILE" ]; then
-    SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-    if [ -f "$SCRIPT_DIR/config.yaml.example" ]; then
-        cp "$SCRIPT_DIR/config.yaml.example" "$CONFIG_FILE"
-        echo "✓ Created config at $CONFIG_FILE"
-    else
-        cat > "$CONFIG_FILE" <<'EOF'
-anthropic_api_key: ""
-defaults:
-  persona: backend
-  environment: dev
-  auto_approve: none
-tools:
-  github:
-    token: ""
-  slack:
-    webhook_url: ""
-  pagerduty:
-    api_key: ""
-mock_mode: true
-history:
-  enabled: true
-  max_entries: 500
-sandbox:
-  allowed_paths: []
-EOF
-        echo "✓ Created default config at $CONFIG_FILE"
-    fi
+# ── Run interactive setup ──
+echo ""
+echo "═══════════════════════════════════════════════"
+echo "  ✓ Installation complete!"
+echo "═══════════════════════════════════════════════"
+echo ""
+
+# Auto-launch setup wizard if no config exists
+if [ ! -f "$EXCLAW_DIR/config.yaml" ]; then
+    echo "  Let's configure your LLM and API keys..."
+    echo ""
+    exclaw setup
 else
-    echo "✓ Config already exists at $CONFIG_FILE"
+    echo "  Config already exists at $EXCLAW_DIR/config.yaml"
+    echo ""
+    echo "  Try it out:"
+    echo '    exclaw "What files are in the current directory?"'
+    echo '    exclaw "audit https://example.com for SEO"'
+    echo ""
+    echo "  Run 'exclaw setup' anytime to reconfigure."
 fi
-
-# Install the package
-echo ""
-echo "Installing exclaw..."
-pip install -e "$(dirname "${BASH_SOURCE[0]}" 2>/dev/null || echo ".")" --quiet
-
-echo ""
-echo "═══════════════════════════════════════════════"
-echo "  ✓ exclaw installed successfully!"
-echo "═══════════════════════════════════════════════"
-echo ""
-echo "Next steps:"
-echo "  1. Add your Anthropic API key:"
-echo "     clawd config set anthropic_api_key sk-ant-..."
-echo ""
-echo "  2. Try it out:"
-echo "     clawd \"What files are in the current directory?\""
-echo ""
-echo "  3. Run a job:"
-echo "     clawd jobs list"
-echo ""
